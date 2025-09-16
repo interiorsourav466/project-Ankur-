@@ -282,17 +282,22 @@ nav ul li a {
     .hero-text {
         max-width: 100%;
         margin-top: -40px;
+        position: relative;
+        right: 75px;
+    }
+    .hero-text h1 {
+        font-size: 20px;
     }
     .phone-mockup {
         position: relative;
-        left: -80px;
+        right: 180px;
         /* keep frame/screen layering */
         margin: 20px auto 0;
         /* center block */
         width: 253px;
         /* keep original width */
         height: 500px;
-        margin-left: 0;
+        /* margin-left: 0; */
         /* ✅ remove left push */
         display: flex;
         justify-content: center;
@@ -323,6 +328,7 @@ nav ul li a {
         /* ✅ text aligns properly */
         width: 100%;
         /* ✅ full width */
+        font-size: 15px;
     }
 }
 
