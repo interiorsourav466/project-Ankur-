@@ -10,6 +10,16 @@ body {
     padding-top: 80px;
 }
 
+
+/* Mobile */
+
+@media (max-width: 768px) {
+    body {
+        padding-top: 320px;
+        /* enough space for taller navbar */
+    }
+}
+
 html {
     scroll-behavior: smooth;
 }
@@ -34,9 +44,8 @@ header {
     /* Keeps it on top */
 }
 
-header .logo {
-    font-size: 40px;
-    font-weight: bolder;
+header .logo img {
+    width: 190px;
 }
 
 nav ul {
@@ -66,7 +75,10 @@ nav ul li a {
     padding-bottom: 4px;
     font-size: 15px;
     padding-left: 14px;
-    padding-right: 14px
+    padding-right: 14px;
+    white-space: nowrap;
+    /* ✅ text stays in one line */
+    flex-shrink: 0;
 }
 
 
@@ -80,6 +92,133 @@ nav ul li a {
 .mainContainer #hero1 {
     background-image: url(img/bg-bottom.png);
 }
+
+@media (max-width: 1020px) {
+    nav ul li a {
+        font-size: 14px;
+        padding: 6px 8px;
+        margin-right: -30px;
+    }
+    nav ul li {
+        margin: 0 8px;
+    }
+}
+
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        /* padding: 15px 20px; */
+        /* smaller padding */
+        text-align: center;
+    }
+    nav ul {
+        flex-direction: column;
+        margin-top: 10px;
+    }
+    nav ul li {
+        padding: 5px;
+        /* margin: 8px 0; */
+    }
+    .download-btn {
+        margin-top: 10px;
+    }
+}
+
+
+/* Default: show nav, hide hamburger */
+
+.menu-toggle {
+    display: none;
+    font-size: 24px;
+    color: white;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+
+/* Mobile styles */
+
+
+/* Default menu hidden on mobile */
+
+#navMenu {
+    display: block;
+}
+
+#navMenu ul {
+    display: flex;
+    list-style: none;
+    gap: 20px;
+}
+
+
+/* Mobile styles */
+
+@media (max-width: 768px) {
+    .menu-toggle {
+        display: block;
+        font-size: 28px;
+        cursor: pointer;
+        color: white;
+        position: absolute;
+        right: 20px;
+        top: 20px;
+        z-index: 1100;
+    }
+    #navMenu {
+        display: none;
+        position: absolute;
+        top: 70px;
+        /* below header */
+        right: 0;
+        background: #012111;
+        width: 200px;
+        border-radius: 8px;
+        overflow: hidden;
+        z-index: 1000;
+    }
+    #navMenu ul {
+        flex-direction: column;
+        padding: 10px 0;
+    }
+    #navMenu ul li {
+        text-align: center;
+        padding: 10px;
+    }
+    #navMenu ul li a {
+        font-size: 16px;
+        color: white;
+        text-decoration: none;
+        display: block;
+    }
+    .download-btn {
+        display: block;
+        background: white;
+        color: #000;
+        /* text visible */
+        margin: 10px auto;
+        padding: 10px 16px;
+        /* space inside */
+        border-radius: 20px;
+        font-size: 16px;
+        /* readable size */
+        text-align: center;
+        width: 80%;
+    }
+    /* When menu is active */
+    #navMenu.active {
+        display: block;
+        max-height: 500px;
+    }
+    /* Hide hamburger when menu open */
+    .menu-toggle.hide {
+        display: none;
+    }
+}
+
+
+/* hero section */
 
 #hero {
     margin: 20px;
@@ -115,7 +254,7 @@ nav ul li a {
 
 .hero-text .trace-btn {
     background: white;
-    color: #009933;
+    color: #010101;
     padding: 12px 25px;
     border-radius: 25px;
     font-weight: bold;
@@ -133,21 +272,57 @@ nav ul li a {
 @media (max-width: 768px) {
     #hero {
         flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        /* center children */
         text-align: center;
-        padding: 60px 20px;
+        /* padding: 100px 20px 60px; */
+        margin-top: -220px;
     }
     .hero-text {
         max-width: 100%;
+        margin-top: -40px;
     }
     .phone-mockup {
+        position: relative;
+        left: -80px;
+        /* keep frame/screen layering */
         margin: 20px auto 0;
+        /* center block */
         width: 253px;
-        /* smaller frame */
+        /* keep original width */
         height: 500px;
+        margin-left: 0;
+        /* ✅ remove left push */
+        display: flex;
+        justify-content: center;
+    }
+    .phone-mockup .frame {
+        width: 100%;
+        height: 100%;
     }
     .phone-mockup .screen {
-        width: 175px;
-        height: 370px;
+        width: 223px;
+        height: 470px;
+        top: 15px;
+        left: 15px;
+    }
+    hero-text ul {
+        list-style-position: inside;
+        /* ✅ bullets move inside text block */
+        padding-left: 0;
+        /* ✅ remove left padding */
+        text-align: center;
+        /* ✅ align with centered text */
+    }
+    .hero-text ul li {
+        margin: 8px 0;
+        display: inline-block;
+        /* ✅ keeps bullet closer to text */
+        text-align: left;
+        /* ✅ text aligns properly */
+        width: 100%;
+        /* ✅ full width */
     }
 }
 
@@ -159,7 +334,7 @@ nav ul li a {
     width: 253px;
     /* size of frame */
     height: 500px;
-    margin-left: 40px;
+    margin-left: 200px;
     /* spacing from text */
 }
 
@@ -821,11 +996,11 @@ nav ul li a {
 }
 
 .footer-col ul li::before {
-    content: "➤";
+    /* content: "➤"; */
     /* bold arrow */
     position: absolute;
     left: 0;
-    color: #000;
+    /* color: #000; */
     /* black */
     font-size: 14px;
     font-weight: bold;
@@ -955,4 +1130,32 @@ nav ul li a {
 .back-to-top.show {
     opacity: 1;
     visibility: visible;
+}
+
+@media (max-width: 768px) {
+    .footer-container {
+        flex-direction: column;
+        padding: 20px;
+        /* reduce side padding */
+        text-align: center;
+    }
+    .footer-col {
+        margin: 20px 0;
+    }
+    .social-icons {
+        justify-content: center;
+    }
+    .newsletter-form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .newsletter-form input {
+        width: 100%;
+        border-radius: 25px;
+        margin-bottom: 10px;
+    }
+    .newsletter-form button {
+        border-radius: 25px;
+        width: 100%;
+    }
 }

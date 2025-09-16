@@ -15,18 +15,26 @@
     <div class="mainContainer">
         <!-- Navbar -->
         <header>
-            <div class="logo">ANKUR +</div>
-            <nav>
+            <div class="logo">
+                <img src="img/logo.png" alt="Logo">
+            </div>
+
+            <button id="menuToggle" class="menu-toggle">☰</button>
+
+            <nav id="navMenu">
                 <ul>
                     <li><a href="#hero">Home</a></li>
                     <li><a href="#about">About</a></li>
                     <li><a href="#benefits">Benefits</a></li>
                     <li><a href="#testimonials">Testimonials</a></li>
                     <li><a href="#contact">Contact</a></li>
+                    <li><a href="#" class="download-btn" style="color: black;">Download</a></li>
                 </ul>
             </nav>
-            <a href="#" class="download-btn">Download Now</a>
         </header>
+
+
+
 
         <!-- Hero Section -->
         <section id="hero">
@@ -378,6 +386,21 @@
         document.querySelector(".testimonial-nav .nav-btn:nth-child(2)").addEventListener("click", () => {
             tIndex = (tIndex + 1) % tCards.length;
             showTestimonial(tIndex);
+        });
+        const menuToggle = document.getElementById("menuToggle");
+        const navMenu = document.getElementById("navMenu");
+
+        // Toggle menu on click
+        menuToggle.addEventListener("click", (e) => {
+            e.stopPropagation(); // don’t bubble
+            navMenu.classList.toggle("active");
+        });
+
+        // Close when clicking outside
+        document.addEventListener("click", (e) => {
+            if (!navMenu.contains(e.target) && !menuToggle.contains(e.target)) {
+                navMenu.classList.remove("active");
+            }
         });
     </script>
 
